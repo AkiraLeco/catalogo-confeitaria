@@ -10,15 +10,17 @@ export const loja = {
   // Vazio = modo demonstração: o site mostra a mensagem, mas não abre o WhatsApp.
   whatsapp: "",
 
-  // Foto de fundo da tela inicial. Salve em public/fotos. Vazio = só as cores.
-  fotoDeFundo: "",
+  // Foto de fundo da tela inicial. Salve em public/fotos. null = só as cores.
+  fotoDeFundo: { celular: "/fotos/fundo-celular.webp", computador: "/fotos/fundo-computador.webp" } as
+    | { celular: string; computador: string }
+    | null,
 
   // Quantos dias antes o cliente precisa pedir.
   diasDeAntecedencia: 3,
 
   // Aviso do topo. Deixe vazio ("") quando a loja for de verdade.
   avisoDemonstracao:
-    "Confeitaria fictícia. Este site é uma demonstração e não recebe pedidos.",
+    "Demonstração: confeitaria fictícia, fotos feitas com IA. Não recebe pedidos.",
 
   autor: { nome: "Leandro Akira", link: "https://github.com/AkiraLeco" },
 };

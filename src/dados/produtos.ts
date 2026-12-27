@@ -31,6 +31,7 @@ export const categorias: { id: Categoria; nome: string; resumo: string }[] = [
 export const produtos: Produto[] = [
   {
     id: "bolo-brigadeiro",
+    foto: "/fotos/bolo-brigadeiro.webp",
     nome: "Bolo de brigadeiro",
     descricao: "Massa de chocolate, três camadas de brigadeiro e granulado por fora. Serve 12.",
     categoria: "bolos",
@@ -43,6 +44,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "bolo-ninho-morango",
+    foto: "/fotos/bolo-ninho-morango.webp",
     nome: "Leite em pó com morango",
     descricao: "Massa branca, creme de leite em pó e morango fresco picado. Serve 12.",
     categoria: "bolos",
@@ -55,6 +57,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "bolo-cenoura",
+    foto: "/fotos/bolo-cenoura.webp",
     nome: "Cenoura com chocolate",
     descricao: "O de casa de vó: massa fofa e calda que quebra na faca. Serve 10.",
     categoria: "bolos",
@@ -67,6 +70,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "bolo-limao",
+    foto: "/fotos/bolo-limao.webp",
     nome: "Limão com merengue",
     descricao: "Creme de limão azedinho e merengue tostado por cima. Serve 12.",
     categoria: "bolos",
@@ -79,6 +83,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "brigadeiro",
+    foto: "/fotos/brigadeiro.webp",
     nome: "Brigadeiro",
     descricao: "Chocolate 50% cacau, enrolado no dia.",
     categoria: "docinhos",
@@ -91,6 +96,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "beijinho",
+    foto: "/fotos/beijinho.webp",
     nome: "Beijinho",
     descricao: "Coco fresco ralado e um cravo no topo.",
     categoria: "docinhos",
@@ -103,6 +109,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "bicho-de-pe",
+    foto: "/fotos/bicho-de-pe.webp",
     nome: "Bicho-de-pé",
     descricao: "Morango de verdade, passado no açúcar.",
     categoria: "docinhos",
@@ -115,6 +122,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "cajuzinho",
+    foto: "/fotos/cajuzinho.webp",
     nome: "Cajuzinho",
     descricao: "Amendoim torrado na casa, moído na hora.",
     categoria: "docinhos",
@@ -127,6 +135,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "olho-de-sogra",
+    foto: "/fotos/olho-de-sogra.webp",
     nome: "Olho de sogra",
     descricao: "Ameixa preta recheada com beijinho.",
     categoria: "docinhos",
@@ -139,6 +148,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "brigadeiro-pistache",
+    foto: "/fotos/brigadeiro-pistache.webp",
     nome: "Brigadeiro de pistache",
     descricao: "Pasta de pistache pura e pedacinhos por cima.",
     categoria: "docinhos",
@@ -151,6 +161,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "kit-10",
+    foto: "/fotos/kit-10.webp",
     nome: "Kit para 10 pessoas",
     descricao: "Bolo de 1 kg à escolha e 40 docinhos de dois sabores.",
     categoria: "kits",
@@ -163,6 +174,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "kit-20",
+    foto: "/fotos/kit-20.webp",
     nome: "Kit para 20 pessoas",
     descricao: "Bolo de 2 kg à escolha e 80 docinhos de até quatro sabores.",
     categoria: "kits",

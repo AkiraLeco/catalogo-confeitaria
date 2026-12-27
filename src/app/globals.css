@@ -37,8 +37,8 @@ svg, .figura img, .caixa img, .sabores img, .mini img { display: block; width: 1
 /* Botões */
 .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; font-weight: 650; text-decoration: none; white-space: nowrap; transition: transform .14s ease-out, background-color .14s ease-out; }
 .botao:active, .barra:active, .quantidade button:active { transform: scale(.96); }
-.botao-adicionar { background: var(--glace); color: var(--goiaba-escura); }
-.botao-adicionar:hover { background: #ffd3bb; }
+.botao-adicionar { background: #fff; color: var(--goiaba-escura); }
+.botao-adicionar:hover { background: #fff6ee; }
 .botao-principal { background: var(--goiaba); color: #fff; min-height: 52px; }
 .botao-principal:hover { background: var(--goiaba-escura); }
 .botao-texto { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--goiaba-escura); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -75,15 +75,16 @@ h1 { color: var(--titulo-cena); }
 .conta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 3rem; padding: .25rem 1rem; border-radius: 0 0 .5rem .5rem; background: var(--papel); color: var(--jabuticaba); font-variant-numeric: tabular-nums; }
 .sabores { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; }
 .sabores button { display: grid; align-content: start; justify-items: center; width: 100%; height: 100%; padding: .25rem 0; border: 0; border-radius: .75rem; background: none; line-height: 1.2; }
+.sabores img, .grupo-docinhos .figura img { filter: drop-shadow(0 5px 5px rgb(42 12 30 / .3)); }
 .sabores :is(svg, img) { max-width: 4.9rem; margin-bottom: .3rem; transition: transform .16s ease-out; }
 .sabores button:active :is(svg, img) { transform: scale(.92); }
 .sabor { font-weight: 650; }
 .valor { font-size: .9375rem; font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .sabores button:hover :is(svg, img) { transform: translateY(-4px); } }
 
-/* Foto de fundo, quando existir: a cor da cena passa por cima dela. */
-.com-foto { background: var(--cena); }
-.com-foto img { object-fit: cover; opacity: .55; mix-blend-mode: soft-light; }
+/* Foto de fundo: por cima dela vai uma camada de ameixa e goiaba, mais forte onde há texto. */
+.com-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; }
+.com-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(74 12 52 / .78) 0, rgb(112 18 58 / .5) 60%, rgb(150 30 48 / .2) 100%), linear-gradient(0deg, rgb(74 12 52 / .4) 0, rgb(96 16 56 / .42) 42%, rgb(120 20 56 / 0) 62%); }
 
 /* Filtros */
 .filtros { display: grid; gap: .75rem; padding: 1.5rem var(--borda) .25rem; }
@@ -111,7 +112,8 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
 .quantidade b { display: inline-block; animation: trocar .16s ease-out; }
 @keyframes trocar { from { opacity: 0; transform: translateY(.5rem); } }
 
-/* Bolos: figura grande, lado a lado */
+/* Bolos: figura grande, lado a lado. O fundo é a mesma cor da mesa das fotos. */
+.catalogo { background: #ffe6d4; }
 .grupo-bolos ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin-top: 1rem; }
 .grupo-bolos .produto { display: flex; flex-direction: column; }
 .grupo-bolos .texto { display: flex; flex: 1; flex-direction: column; }
@@ -120,7 +122,7 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
 .grupo-bolos .botao { justify-content: center; }
 
 /* Docinhos: lista de vitrine, com a etiqueta do sabor */
-.grupo-docinhos { background: linear-gradient(180deg, #ffe0cf, #ffd2d6); }
+.grupo-docinhos { background: linear-gradient(180deg, #ffd9d0, #ffcdd4); }
 .grupo-docinhos ul { display: grid; margin-top: .75rem; column-gap: 3rem; }
 .grupo-docinhos .produto { display: grid; grid-template-columns: 4.75rem 1fr; gap: .9rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid #eab3ab; }
 .grupo-docinhos .botao-adicionar { background: #fff; }
@@ -131,6 +133,7 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
 .grupo-kits h2 { color: var(--titulo-cena); }
 .grupo-kits ul { display: grid; gap: 1.75rem; margin-top: 1.25rem; }
 .grupo-kits .produto { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: center; }
+.grupo-kits .figura img { border: 4px solid #fff; border-radius: 4px; }
 .grupo-kits .contem { color: #ffdfe2; }
 .grupo-kits .botao-adicionar { background: var(--milho); color: var(--jabuticaba); }
 
@@ -173,8 +176,9 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
 .rodape a { color: var(--goiaba-escura); }
 
 @media (min-width: 760px) {
-  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); align-items: center; gap: 3rem; padding: 2.5rem max(var(--lado), calc((100% - 1120px) / 2 + var(--lado))); }
+  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 2.5rem; padding: 2.5rem max(var(--lado), calc((100% - 1120px) / 2 + var(--lado))); }
   .abertura-texto { gap: 1rem; }
+  h1 { font-size: clamp(2.9rem, 6.4vw, 5.25rem); }
   .abertura-texto > p:not(.marca) { font-size: 1.125rem; }
   .abertura .marca { font-size: 1.6rem; }
   .sabores { grid-template-columns: repeat(6, 1fr); }
@@ -189,6 +193,11 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
   .grupo-kits ul { gap: 3rem; }
   .grupo-kits .produto { grid-template-columns: 13rem 1fr; }
   .pedido { margin: auto; border-radius: 1.5rem; }
+}
+
+/* Tablet: a coluna é estreita, então os sabores ficam em duas linhas. */
+@media (min-width: 760px) and (max-width: 1000px) {
+  .sabores { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

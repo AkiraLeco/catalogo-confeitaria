@@ -62,3 +62,7 @@ npm test
 npm run lint
 npm run build
 ```
+
+## Fotos
+
+As fotos desta demonstração foram feitas com IA. Os prompts estão em `PROMPTS-IMAGENS.md`. Em site de cliente, troque pelas fotos reais em `public/fotos`.

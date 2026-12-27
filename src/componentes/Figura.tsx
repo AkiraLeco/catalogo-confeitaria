@@ -6,5 +6,5 @@ import { Ilustracao } from "./Ilustracao";
 
 export function Figura({ produto, tamanho = "10rem" }: { produto: Produto; tamanho?: string }) {
   if (!produto.foto) return <Ilustracao arte={produto.arte} />;
-  return <Image src={produto.foto} alt="" width={600} height={600} sizes={tamanho} />;
+  return <Image src={produto.foto} alt="" width={produto.categoria === "docinhos" ? 360 : 640} height={produto.categoria === "docinhos" ? 360 : 480} sizes={tamanho} />;
 }

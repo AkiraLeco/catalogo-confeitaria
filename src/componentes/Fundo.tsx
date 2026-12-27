@@ -1,7 +1,7 @@
 // Cenário da tela inicial: varal de bandeirinhas e granulado caindo.
 // Com loja.fotoDeFundo preenchida, a foto entra atrás de uma camada de cor, para o texto continuar legível.
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { loja } from "@/dados/loja";
 
 const bandeiras = Array.from({ length: 9 }, (_, i) => {
@@ -18,9 +18,15 @@ const graos = Array.from({ length: 44 }, (_, i) => ({
 
 export function Fundo() {
   if (loja.fotoDeFundo) {
+    const comum = { alt: "", sizes: "100vw", width: 1600, height: 814, quality: 75 };
+    const { props: largo } = getImageProps({ ...comum, src: loja.fotoDeFundo.computador });
+    const { props: alto } = getImageProps({ ...comum, src: loja.fotoDeFundo.celular, width: 1024, height: 1536 });
     return (
       <div className="fundo com-foto" aria-hidden="true">
-        <Image src={loja.fotoDeFundo} alt="" fill sizes="100vw" preload />
+        <picture>
+          <source media="(min-width: 760px)" srcSet={largo.srcSet} sizes="100vw" />
+          <img {...alto} alt="" loading="eager" fetchPriority="high" />
+        </picture>
       </div>
     );
   }
