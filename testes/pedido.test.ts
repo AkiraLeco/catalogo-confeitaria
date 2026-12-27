@@ -53,3 +53,15 @@ test("monta a mensagem e o link", () => {
 test("busca sem acento", () => {
   assert.ok(normalizar("Bicho-de-pé").includes("pe"));
 });
+
+test("caixa acompanha o pedido sem trocar os docinhos de lugar", async () => {
+  const { arrumar, LUGARES } = await import("../src/lib/caixa.ts");
+  const doces = produtos.filter((p) => p.categoria === "docinhos");
+  let caixa = arrumar([], doces, { brigadeiro: 50, beijinho: 25 });
+  assert.deepEqual(caixa.slice(0, 4), ["brigadeiro", "brigadeiro", "beijinho", null]);
+  caixa = arrumar(caixa, doces, { brigadeiro: 25, beijinho: 25 });
+  assert.deepEqual(caixa.slice(0, 3), ["brigadeiro", null, "beijinho"]);
+  caixa = arrumar(caixa, doces, { brigadeiro: 25, beijinho: 25, cajuzinho: 25 });
+  assert.equal(caixa[1], "cajuzinho");
+  assert.equal(arrumar([], doces, { brigadeiro: 25 * 40 }).length, LUGARES);
+});

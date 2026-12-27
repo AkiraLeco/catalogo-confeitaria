@@ -15,6 +15,15 @@ function pregas(cx: number, cy: number, raio: number, quantidade = 22) {
   return pontos.join(" ");
 }
 
+// Riscos entre uma prega e outra.
+function dobras(cx: number, cy: number, raio: number, quantidade = 22) {
+  return Array.from({ length: quantidade }, (_, i) => {
+    const angulo = (Math.PI * (2 * i + 1)) / quantidade;
+    const [c, s] = [Math.cos(angulo), Math.sin(angulo)];
+    return `M${n(cx + raio * 0.72 * c)} ${n(cy + raio * 0.72 * s)}L${n(cx + raio * 0.89 * c)} ${n(cy + raio * 0.89 * s)}`;
+  }).join("");
+}
+
 function Docinho({
   cx,
   cy,
@@ -30,20 +39,37 @@ function Docinho({
   granulado: string;
   forminha: string;
 }) {
-  const graos = Array.from({ length: 26 }, (_, i) => {
+  const graos = Array.from({ length: 40 }, (_, i) => {
     const angulo = i * 2.4;
-    const distancia = raio * 0.58 * Math.sqrt((i + 0.5) / 26);
+    const distancia = raio * 0.58 * Math.sqrt((i + 0.5) / 40);
     return {
       x: n(cx + distancia * Math.cos(angulo)),
       y: n(cy + distancia * Math.sin(angulo)),
-      giro: (i * 67) % 180,
+      giro: (i * 97) % 180,
     };
   });
   return (
     <g>
       <polygon points={pregas(cx, cy, raio)} fill={forminha} />
-      <circle cx={cx} cy={cy} r={n(raio * 0.76)} fill="#2a1733" opacity="0.16" />
-      <circle cx={cx} cy={cy} r={n(raio * 0.68)} fill={massa} />
+      {/* Dobras do papel */}
+      <path d={dobras(cx, cy, raio)} stroke="#2a1733" strokeOpacity="0.2" strokeWidth={n(raio * 0.022)} />
+      <circle cx={cx} cy={n(cy + raio * 0.04)} r={n(raio * 0.75)} fill="#2a1733" opacity="0.22" />
+      <circle cx={cx} cy={cy} r={n(raio * 0.7)} fill={massa} />
+      {/* Volume: sombra embaixo, luz em cima */}
+      <path
+        d={`M${n(cx - raio * 0.7)} ${cy}a${n(raio * 0.7)} ${n(raio * 0.7)} 0 0 0 ${n(raio * 1.4)} 0a${n(raio * 0.7)} ${n(raio * 0.5)} 0 0 1 ${n(raio * -1.4)} 0`}
+        fill="#2a1733"
+        opacity="0.14"
+      />
+      <ellipse
+        cx={n(cx - raio * 0.2)}
+        cy={n(cy - raio * 0.34)}
+        rx={n(raio * 0.3)}
+        ry={n(raio * 0.17)}
+        fill="#ffffff"
+        opacity="0.2"
+        transform={`rotate(-24 ${n(cx - raio * 0.2)} ${n(cy - raio * 0.34)})`}
+      />
       {graos.map((grao, i) => (
         <rect
           key={i}
@@ -81,7 +107,7 @@ function Bolo({ massa, cobertura, topo }: { massa: string; cobertura: string; to
 
 export function Ilustracao({ arte }: { arte: Arte }) {
   return (
-    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <svg viewBox={arte.tipo === "docinho" ? "12 12 96 96" : "0 0 120 120"} aria-hidden="true" focusable="false">
       {arte.tipo === "docinho" && <Docinho cx={60} cy={60} raio={46} {...arte} />}
       {arte.tipo === "bolo" && <Bolo {...arte} />}
       {arte.tipo === "kit" && (
