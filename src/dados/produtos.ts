@@ -22,10 +22,10 @@ export type Produto = {
   foto?: string;
 };
 
-export const categorias: { id: Categoria; nome: string }[] = [
-  { id: "bolos", nome: "Bolos" },
-  { id: "docinhos", nome: "Docinhos" },
-  { id: "kits", nome: "Kits de festa" },
+export const categorias: { id: Categoria; nome: string; resumo: string }[] = [
+  { id: "bolos", nome: "Bolos", resumo: "Cada um serve de 10 a 12 pessoas." },
+  { id: "docinhos", nome: "Docinhos", resumo: "A partir de 25 de cada sabor." },
+  { id: "kits", nome: "Kits de festa", resumo: "Bolo e docinhos em um pedido só." },
 ];
 
 export const produtos: Produto[] = [

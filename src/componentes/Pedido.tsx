@@ -13,6 +13,7 @@ import {
   type DadosDoPedido,
   type Item,
 } from "@/lib/pedido";
+import { Figura } from "./Figura";
 import { Quantidade } from "./Quantidade";
 
 type Props = {
@@ -32,10 +33,17 @@ export function Pedido({ itens, mudar, esvaziar, fechar }: Props) {
   });
   const [mensagem, setMensagem] = useState("");
   const [copiado, setCopiado] = useState("");
+  const [saindo, setSaindo] = useState(false);
 
   useEffect(() => {
     janela.current?.showModal();
   }, []);
+
+  // Desce antes de fechar. Sem animação no aparelho, fecha na hora.
+  function sair() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) janela.current?.close();
+    else setSaindo(true);
+  }
 
   function preparar(evento: React.FormEvent) {
     evento.preventDefault();
@@ -57,10 +65,21 @@ export function Pedido({ itens, mudar, esvaziar, fechar }: Props) {
   }
 
   return (
-    <dialog ref={janela} className="pedido" onClose={fechar} aria-labelledby="titulo-pedido">
+    <dialog
+      ref={janela}
+      className={saindo ? "pedido saindo" : "pedido"}
+      aria-labelledby="titulo-pedido"
+      onClose={fechar}
+      onCancel={(e) => {
+        e.preventDefault();
+        sair();
+      }}
+      onClick={(e) => e.target === janela.current && sair()}
+      onAnimationEnd={(e) => saindo && e.target === janela.current && janela.current?.close()}
+    >
       <div className="pedido-topo">
         <h2 id="titulo-pedido">{mensagem ? "Mensagem pronta" : "Seu pedido"}</h2>
-        <button type="button" className="botao-texto" onClick={() => janela.current?.close()}>
+        <button type="button" className="botao-texto" onClick={sair}>
           Fechar
         </button>
       </div>
@@ -94,7 +113,10 @@ export function Pedido({ itens, mudar, esvaziar, fechar }: Props) {
           <ul className="itens">
             {itens.map(({ produto, quantidade }) => (
               <li key={produto.id}>
-                <div>
+                <div className="mini">
+                  <Figura produto={produto} tamanho="3rem" />
+                </div>
+                <div className="item-nome">
                   <strong>{produto.nome}</strong>
                   <span>{emReais(somar([{ produto, quantidade }]))}</span>
                 </div>

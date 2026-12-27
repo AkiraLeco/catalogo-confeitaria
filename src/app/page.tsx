@@ -23,7 +23,9 @@ export default function Pagina() {
       </main>
 
       <footer className="rodape">
-        <p>
+        <h2>Peça com {loja.diasDeAntecedencia} dias de antecedência</h2>
+        <p>Você escolhe retirada ou entrega e combina os detalhes pelo WhatsApp.</p>
+        <p className="autor">
           Site criado por <a href={loja.autor.link}>{loja.autor.nome}</a>
         </p>
       </footer>

@@ -3,7 +3,7 @@
 // Guarda o pedido no navegador, para não sumir se a pessoa recarregar a página.
 
 import { useSyncExternalStore } from "react";
-import type { Sacola } from "./pedido";
+import { limparSacola, type Sacola } from "./pedido";
 
 const CHAVE = "forminha-sacola";
 const VAZIA: Sacola = {};
@@ -15,7 +15,7 @@ function ler(): Sacola {
   if (sacola) return sacola;
   let lida: Sacola = VAZIA;
   try {
-    lida = JSON.parse(localStorage.getItem(CHAVE) ?? "{}") ?? VAZIA;
+    lida = limparSacola(JSON.parse(localStorage.getItem(CHAVE) ?? "{}"));
   } catch {
     // Navegador sem armazenamento ou texto inválido: começa vazia.
   }

@@ -3,11 +3,10 @@
 // Busca, filtro, lista de produtos e barra do pedido.
 
 import { useState } from "react";
-import Image from "next/image";
 import { categorias, produtos, type Categoria } from "@/dados/produtos";
 import { emReais, listarItens, normalizar, somar } from "@/lib/pedido";
 import { useSacola } from "@/lib/useSacola";
-import { Ilustracao } from "./Ilustracao";
+import { Figura } from "./Figura";
 import { Pedido } from "./Pedido";
 import { Quantidade } from "./Quantidade";
 
@@ -72,15 +71,12 @@ export function Catalogo() {
           return (
             <div key={categoria.id} className={`grupo grupo-${categoria.id}`}>
               <h2>{categoria.nome}</h2>
+              <p className="resumo">{categoria.resumo}</p>
               <ul>
                 {lista.map((produto) => (
                   <li key={produto.id} id={produto.id} className="produto">
                     <div className="figura">
-                      {produto.foto ? (
-                        <Image src={produto.foto} alt={produto.nome} fill sizes="(max-width: 760px) 40vw, 260px" />
-                      ) : (
-                        <Ilustracao arte={produto.arte} />
-                      )}
+                      <Figura produto={produto} tamanho="(max-width: 760px) 50vw, 280px" />
                     </div>
                     <div className="texto">
                       <h3>{produto.nome}</h3>

@@ -1,5 +1,8 @@
 // Cenário da tela inicial: varal de bandeirinhas e granulado caindo.
-// Quando houver foto de fundo, ela entra no CSS, em .abertura.
+// Com loja.fotoDeFundo preenchida, a foto entra atrás de uma camada de cor, para o texto continuar legível.
+
+import Image from "next/image";
+import { loja } from "@/dados/loja";
 
 const bandeiras = Array.from({ length: 9 }, (_, i) => {
   const t = (i + 0.5) / 9;
@@ -14,6 +17,13 @@ const graos = Array.from({ length: 44 }, (_, i) => ({
 }));
 
 export function Fundo() {
+  if (loja.fotoDeFundo) {
+    return (
+      <div className="fundo com-foto" aria-hidden="true">
+        <Image src={loja.fotoDeFundo} alt="" fill sizes="100vw" preload />
+      </div>
+    );
+  }
   return (
     <div className="fundo" aria-hidden="true">
       {graos.map((g, i) => (

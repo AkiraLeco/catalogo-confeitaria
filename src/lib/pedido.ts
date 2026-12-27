@@ -35,8 +35,19 @@ export function somar(itens: Item[]) {
   return centavos / 100;
 }
 
+// Maior quantidade de um mesmo produto por pedido.
+export const MAXIMO = 1000;
+
+// Ignora quantidade estranha guardada no navegador: negativa, quebrada, texto ou grande demais.
+export function limparSacola(lida: unknown): Sacola {
+  if (!lida || typeof lida !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(lida).filter(([, q]) => Number.isInteger(q) && q > 0 && q <= MAXIMO),
+  );
+}
+
 export function aumentar(produto: Produto, atual: number) {
-  return atual === 0 ? produto.minimo : atual + produto.passo;
+  return atual === 0 ? produto.minimo : Math.min(atual + produto.passo, MAXIMO);
 }
 
 export function diminuir(produto: Produto, atual: number) {

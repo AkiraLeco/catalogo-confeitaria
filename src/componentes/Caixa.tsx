@@ -7,7 +7,7 @@ import { produtos } from "@/dados/produtos";
 import { arrumar, LUGARES, pacotes, type Lugar } from "@/lib/caixa";
 import { aumentar, diminuir, emReais, listarItens, somar } from "@/lib/pedido";
 import { useSacola } from "@/lib/useSacola";
-import { Ilustracao } from "./Ilustracao";
+import { Figura } from "./Figura";
 
 const docinhos = produtos.filter((p) => p.categoria === "docinhos");
 const VAZIA: Lugar[] = Array(LUGARES).fill(null);
@@ -28,7 +28,7 @@ export function Caixa() {
     anterior.current = lugares;
     saida.current = null;
     if (!de || novo === -1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const doce = caixa.current?.children[novo]?.querySelector("svg");
+    const doce = caixa.current?.children[novo]?.querySelector("svg, img");
     if (!doce) return;
     const ate = doce.getBoundingClientRect();
     const x = de.left + de.width / 2 - (ate.left + ate.width / 2);
@@ -62,7 +62,7 @@ export function Caixa() {
                     aria-label={`Tirar ${doce.passo} de ${doce.nome}`}
                     onClick={() => mudar(doce.id, diminuir(doce, sacola[doce.id] ?? 0))}
                   >
-                    <Ilustracao arte={doce.arte} />
+                    <Figura produto={doce} tamanho="6rem" />
                   </button>
                 )}
               </li>
@@ -89,11 +89,11 @@ export function Caixa() {
               type="button"
               aria-label={`Pôr ${doce.passo} de ${doce.nome} na caixa, ${emReais(doce.preco)} cada`}
               onClick={(e) => {
-                saida.current = e.currentTarget.querySelector("svg")?.getBoundingClientRect() ?? null;
+                saida.current = e.currentTarget.querySelector("svg, img")?.getBoundingClientRect() ?? null;
                 mudar(doce.id, aumentar(doce, sacola[doce.id] ?? 0));
               }}
             >
-              <Ilustracao arte={doce.arte} />
+              <Figura produto={doce} tamanho="6rem" />
               <span className="sabor">{doce.nome}</span>
               <span className="valor">{emReais(doce.preco)}</span>
             </button>

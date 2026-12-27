@@ -10,6 +10,9 @@ export const loja = {
   // Vazio = modo demonstração: o site mostra a mensagem, mas não abre o WhatsApp.
   whatsapp: "",
 
+  // Foto de fundo da tela inicial. Salve em public/fotos. Vazio = só as cores.
+  fotoDeFundo: "",
+
   // Quantos dias antes o cliente precisa pedir.
   diasDeAntecedencia: 3,
 

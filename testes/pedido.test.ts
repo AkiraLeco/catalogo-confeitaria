@@ -65,3 +65,9 @@ test("caixa acompanha o pedido sem trocar os docinhos de lugar", async () => {
   assert.equal(caixa[1], "cajuzinho");
   assert.equal(arrumar([], doces, { brigadeiro: 25 * 40 }).length, LUGARES);
 });
+
+test("quantidade estranha guardada no navegador é ignorada", async () => {
+  const { limparSacola } = await import("../src/lib/pedido.ts");
+  assert.deepEqual(limparSacola({ a: -5, b: 1e9, c: "<img>", d: 2.5, e: 25 }), { e: 25 });
+  assert.deepEqual(limparSacola(null), {});
+});

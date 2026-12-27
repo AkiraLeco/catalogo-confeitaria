@@ -99,7 +99,14 @@ function Bolo({ massa, cobertura, topo }: { massa: string; cobertura: string; to
       />
       <ellipse cx="60" cy="47" rx="40" ry="10" fill="#2a1733" opacity="0.07" />
       {[34, 47, 60, 73, 86].map((x, i) => (
-        <circle key={x} cx={x} cy={i % 2 === 0 ? 42 : 46} r="7" fill={topo} />
+        <g key={x}>
+          <circle cx={x} cy={i % 2 === 0 ? 42 : 46} r="7" fill={topo} />
+          <circle cx={x - 2} cy={i % 2 === 0 ? 39.5 : 43.5} r="2" fill="#ffffff" opacity="0.4" />
+        </g>
+      ))}
+      {/* Volume: a lateral escurece aos poucos para a direita */}
+      {[78, 86, 93].map((x) => (
+        <path key={x} d={`M${x} 53Q${(x + 100) / 2} 52 100 49v41c0 3-${(100 - x) / 2} 6-${100 - x} 7z`} fill="#2a1733" opacity="0.06" />
       ))}
     </g>
   );
@@ -107,22 +114,26 @@ function Bolo({ massa, cobertura, topo }: { massa: string; cobertura: string; to
 
 export function Ilustracao({ arte }: { arte: Arte }) {
   return (
-    <svg viewBox={arte.tipo === "docinho" ? "12 12 96 96" : "0 0 120 120"} aria-hidden="true" focusable="false">
+    <svg viewBox={{ docinho: "12 12 96 96", bolo: "6 26 108 84", kit: "0 14 120 102" }[arte.tipo]} aria-hidden="true" focusable="false">
       {arte.tipo === "docinho" && <Docinho cx={60} cy={60} raio={46} {...arte} />}
       {arte.tipo === "bolo" && <Bolo {...arte} />}
       {arte.tipo === "kit" && (
         <g>
-          <rect x="10" y="22" width="100" height="76" rx="5" fill="#ffffff" />
-          <rect x="15" y="27" width="90" height="66" rx="3" fill="#e4d6ea" />
+          <g transform="translate(0 -2) scale(.66)">
+            <Bolo massa={arte.cores[0]} cobertura={arte.cores[2]} topo={arte.cores[1]} />
+          </g>
+          <rect x="37" y="57" width="80" height="56" rx="3" fill="#2a1733" opacity="0.14" />
+          <rect x="35" y="54" width="80" height="56" rx="3" fill="#ffffff" />
+          <rect x="39" y="58" width="72" height="48" rx="1.5" fill="#f2c9a8" />
           {arte.cores.map((cor, i) => (
             <Docinho
               key={i}
-              cx={31 + (i % 3) * 29}
-              cy={44 + Math.floor(i / 3) * 31}
-              raio={14}
+              cx={51 + (i % 3) * 24}
+              cy={70 + Math.floor(i / 3) * 24}
+              raio={11.5}
               massa={cor}
               granulado="#ffffff"
-              forminha={i % 2 === 0 ? "#ffc93c" : "#c7db4b"}
+              forminha={i % 2 === 0 ? "#ffc93c" : "#7ec8c0"}
             />
           ))}
         </g>

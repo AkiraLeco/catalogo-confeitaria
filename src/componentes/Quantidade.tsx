@@ -29,7 +29,9 @@ export function Quantidade({ produto, quantidade, mudar }: Props) {
       >
         −
       </button>
-      <span aria-live="polite">{quantidade}</span>
+      <span aria-live="polite">
+        <b key={quantidade}>{quantidade}</b>
+      </span>
       <button
         type="button"
         onClick={() => mudar(produto.id, aumentar(produto, quantidade))}
