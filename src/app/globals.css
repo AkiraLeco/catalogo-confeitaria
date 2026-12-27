@@ -13,7 +13,7 @@
   --titulo: "Bagel Fat One", "Arial Rounded MT Bold", sans-serif;
   --corpo: "Onest Variable", system-ui, sans-serif;
   --lado: clamp(1rem, 4vw, 3rem);
-  --borda: max(var(--lado), calc((100% - 1120px) / 2 + var(--lado)));
+  --borda: max(var(--lado), calc((100% - 70rem) / 2 + var(--lado)));
 }
 
 /* Cena da tela inicial. As cores se misturam como luz sobre a mesa: um tom fundo, um quente e um brilho. */
@@ -176,7 +176,7 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
 .rodape a { color: var(--goiaba-escura); }
 
 @media (min-width: 760px) {
-  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 2.5rem; padding: 2.5rem max(var(--lado), calc((100% - 1120px) / 2 + var(--lado))); }
+  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 2.5rem; padding: 2.5rem max(var(--lado), calc((100% - 70rem) / 2 + var(--lado))); }
   .abertura-texto { gap: 1rem; }
   h1 { font-size: clamp(2.9rem, 6.4vw, 5.25rem); }
   .abertura-texto > p:not(.marca) { font-size: 1.125rem; }
@@ -204,3 +204,7 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
   html { scroll-behavior: auto; }
   *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
 }
+
+/* Monitores grandes: tudo cresce junto, para não ficar pequeno no meio da tela. */
+@media (min-width: 1800px) { html { font-size: 118.75%; } }
+@media (min-width: 2400px) { html { font-size: 150%; } }
