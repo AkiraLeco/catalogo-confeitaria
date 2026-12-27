@@ -14,6 +14,27 @@
   --lado: clamp(1rem, 4vw, 3rem);
 }
 
+/* Cena da tela inicial. As cores se misturam como luz sobre a mesa: um tom fundo, um quente e um brilho. */
+:root {
+  --cena: radial-gradient(62% 20% at 82% 41%, #ff9a3d 0, #ff9a3d00 100%), radial-gradient(90% 50% at 0 100%, #7d1550 0, #7d155000 100%), linear-gradient(160deg, #6b1348 0, #b81f4c 38%, #c93336 72%, #a81c4b 100%);
+  --sobre-cena: #fff; --titulo-cena: #fff3dc; --marca-cena: #ffcf5a;
+  --tampa: linear-gradient(90deg, #ffd66b, #ff9f43); --lugar: #fff1e2; --divisoria: #f2c9a8;
+  --festa-1: #ffcf5a; --festa-2: #ff8fa8; --festa-3: #7fd1c4; --festa-4: #ffa04d;
+}
+html[data-paleta="noite"] {
+  --cena: radial-gradient(60% 38% at 74% 42%, #c4622d 0, #c4622d00 100%), radial-gradient(70% 45% at 5% 95%, #8c2447 0, #8c244700 100%), linear-gradient(165deg, #24100f 0, #46201a 48%, #331418 100%);
+  --titulo-cena: #ffe3bd; --marca-cena: #ff9db4;
+  --tampa: linear-gradient(90deg, #f3b562, #e0813f); --lugar: #fbe9d4; --divisoria: #e2bd94;
+  --festa-1: #f3b562; --festa-2: #ff9db4; --festa-3: #a9c48a; --festa-4: #f0713f;
+  --goiaba: #a83a24; --goiaba-escura: #842a18; --jabuticaba: #33160f; --glace: #fbe9d4;
+}
+html[data-paleta="dia"] {
+  --cena: radial-gradient(65% 40% at 85% 30%, #ffd27a 0, #ffd27a00 100%), radial-gradient(80% 45% at 0 70%, #ffb3c6 0, #ffb3c600 100%), linear-gradient(165deg, #ffe3ea 0, #ffe9cf 50%, #cfeee4 100%);
+  --sobre-cena: #3a1433; --titulo-cena: #c21f4e; --marca-cena: #0b6b63;
+  --tampa: linear-gradient(90deg, #ff8fa8, #e8456a); --lugar: #e3f5ee; --divisoria: #a9d9ca;
+  --festa-1: #f2a51f; --festa-2: #e8456a; --festa-3: #2a9d8f; --festa-4: #ff7f50;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papel); color: var(--jabuticaba); font: 400 1rem/1.5 var(--corpo); }
@@ -35,25 +56,36 @@ svg { display: block; width: 100%; height: auto; }
 
 /* Abertura */
 .aviso { padding: .5rem var(--lado); background: var(--jabuticaba); color: #fff; font-size: .875rem; line-height: 1.35; text-align: center; }
-.abertura { display: grid; gap: 1.25rem; padding: 1rem var(--lado) 1.75rem; overflow: hidden; background: var(--goiaba); color: #fff; }
+.abertura { display: grid; gap: 1.25rem; padding: 1rem var(--lado) 1.75rem; position: relative; isolation: isolate; overflow: hidden; background: var(--cena); color: var(--sobre-cena); }
 .abertura-texto { display: grid; gap: .5rem; justify-items: start; }
 .abertura-texto > p { max-width: 34ch; }
-.abertura .marca { font: 400 1.25rem/1 var(--titulo); color: var(--milho); }
+.abertura .marca { font: 400 1.25rem/1 var(--titulo); color: var(--marca-cena); }
 h1 { max-width: 12ch; font: 400 clamp(2.4rem, 11vw, 5.25rem)/.95 var(--titulo); text-wrap: balance; }
-.atalho { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-underline-offset: 4px; }
-.abertura :focus-visible { outline-color: #fff; }
+.atalho { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.abertura :focus-visible { outline-color: currentColor; }
+h1 { color: var(--titulo-cena); }
+
+/* Cenário */
+.fundo { position: absolute; z-index: -1; inset: 0; }
+.varal { position: absolute; top: -.6rem; right: -2.5rem; width: 15rem; }
+.grao { position: absolute; width: 13px; height: 4px; border-radius: 2px; background: currentColor; opacity: .32; }
+.cor-1 { color: var(--festa-1); fill: var(--festa-1); }
+.cor-2 { color: var(--festa-2); fill: var(--festa-2); }
+.cor-3 { color: var(--festa-3); fill: var(--festa-3); }
+.cor-4 { color: var(--festa-4); fill: var(--festa-4); }
 
 /* Caixa: a peça principal da página */
 .montar { display: grid; gap: 1rem; }
 .caixa { position: relative; z-index: 1; }
-.tampa { height: 1.1rem; margin: 0 .3rem; background: var(--milho); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
-.caixa ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 2px; border: 7px solid var(--papel); border-bottom: 0; background: #edbfce; }
-.caixa li { aspect-ratio: 1; background: var(--glace); }
+.tampa { height: 1.1rem; margin: 0 .3rem; background: var(--tampa); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
+.caixa ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 2px; border: 7px solid var(--papel); border-bottom: 0; background: var(--divisoria); }
+.caixa li { aspect-ratio: 1; background: var(--lugar); }
+.caixa { filter: drop-shadow(0 14px 18px rgb(42 12 30 / .28)); }
 .caixa button { display: block; width: 100%; padding: 7%; border: 0; background: none; }
 .caixa button svg { position: relative; will-change: transform; }
 .conta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 3rem; padding: .25rem 1rem; border-radius: 0 0 .5rem .5rem; background: var(--papel); color: var(--jabuticaba); font-variant-numeric: tabular-nums; }
 .sabores { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; }
-.sabores button { display: grid; align-content: start; justify-items: center; width: 100%; height: 100%; padding: .25rem; border: 0; border-radius: .75rem; background: none; line-height: 1.2; }
+.sabores button { display: grid; align-content: start; justify-items: center; width: 100%; height: 100%; padding: .25rem 0; border: 0; border-radius: .75rem; background: none; line-height: 1.2; }
 .sabores svg { max-width: 4.9rem; margin-bottom: .3rem; transition: transform .16s ease-out; }
 .sabores button:active svg { transform: scale(.92); }
 .sabor { font-weight: 650; }
@@ -128,6 +160,7 @@ input, textarea { width: 100%; min-height: 48px; padding: .7rem 1rem; border: 1.
   .abertura .marca { font-size: 1.6rem; }
   .sabores { grid-template-columns: repeat(6, 1fr); }
   .sabor { font-size: .9375rem; }
+  :root { --cena: radial-gradient(46% 62% at 80% 34%, #f5842f 0, #f5842f00 100%), radial-gradient(60% 60% at 0 100%, #7d1550 0, #7d155000 100%), linear-gradient(160deg, #6b1348 0, #a91d4c 45%, #c2313a 80%, #a81c4b 100%); }
   .filtros { grid-template-columns: 20rem auto; align-items: center; }
   .categorias { margin: 0; padding: 0; }
   .grupo ul { grid-template-columns: 1fr 1fr; }

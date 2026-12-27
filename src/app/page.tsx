@@ -1,5 +1,6 @@
 import { Caixa } from "@/componentes/Caixa";
 import { Catalogo } from "@/componentes/Catalogo";
+import { Fundo } from "@/componentes/Fundo";
 import { loja } from "@/dados/loja";
 
 export default function Pagina() {
@@ -8,6 +9,7 @@ export default function Pagina() {
       {loja.avisoDemonstracao && <p className="aviso">{loja.avisoDemonstracao}</p>}
 
       <header className="abertura">
+        <Fundo />
         <div className="abertura-texto">
           <p className="marca">{loja.nome}</p>
           <h1>{loja.chamada}</h1>
