@@ -1,5 +1,7 @@
 # Forminha: catálogo de confeitaria
 
+**No ar:** https://forminha-six.vercel.app
+
 Catálogo de uma confeitaria **fictícia**, com busca, filtro e pedido que vira uma mensagem de WhatsApp. É um projeto de demonstração: não recebe pedidos nem pagamentos.
 
 Feito com Next.js, React e TypeScript, com apoio de inteligência artificial.

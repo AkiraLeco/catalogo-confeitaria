@@ -9,6 +9,15 @@ import { loja } from "@/dados/loja";
 export const metadata: Metadata = {
   title: `${loja.nome}: bolos e docinhos por encomenda`,
   description: loja.apresentacao,
+  // Imagem que aparece quando o link é enviado no WhatsApp. Troque o endereço no site de verdade.
+  metadataBase: new URL("https://forminha-six.vercel.app"),
+  openGraph: {
+    title: `${loja.nome}: bolos e docinhos por encomenda`,
+    description: loja.apresentacao,
+    images: [{ url: "/compartilhar.jpg", width: 1200, height: 630 }],
+    locale: "pt_BR",
+    type: "website",
+  },
   // Demonstração não aparece no Google. Troque para true na loja de verdade.
   robots: { index: false },
 };

@@ -22,5 +22,5 @@ export const loja = {
   avisoDemonstracao:
     "Demonstração: confeitaria fictícia, fotos feitas com IA. Não recebe pedidos.",
 
-  autor: { nome: "Leandro Akira", link: "https://github.com/AkiraLeco" },
+  autor: { nome: "Leandro Akira", link: "https://leandroakira.netlify.app" },
 };
