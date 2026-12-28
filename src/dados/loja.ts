@@ -2,9 +2,9 @@
 
 export const loja = {
   nome: "Forminha",
-  chamada: "Monte a caixa da festa",
+  chamada: ["Doce de festa,", "feito para o seu dia."], // a segunda parte sai colorida
   apresentacao:
-    "Toque nos docinhos, veja o preço na hora e mande o pedido pelo WhatsApp.",
+    "Bolos, docinhos e kits por encomenda. Monte o pedido na tela, veja o preço na hora e mande pelo WhatsApp.",
 
   // Número com 55 + DDD, só dígitos. Exemplo: "5511900000000".
   // Vazio = modo demonstração: o site mostra a mensagem, mas não abre o WhatsApp.

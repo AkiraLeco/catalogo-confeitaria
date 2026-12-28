@@ -10,6 +10,8 @@ import { Figura } from "./Figura";
 import { Pedido } from "./Pedido";
 import { Quantidade } from "./Quantidade";
 
+const rotulos: Record<Categoria, string> = { bolos: "Para cortar", docinhos: "Para a mesa", kits: "Tudo pronto" };
+
 export function Catalogo() {
   const { sacola, mudar, esvaziar } = useSacola();
   const [busca, setBusca] = useState("");
@@ -69,12 +71,13 @@ export function Catalogo() {
           const lista = visiveis.filter((p) => p.categoria === categoria.id);
           if (lista.length === 0) return null;
           return (
-            <div key={categoria.id} className={`grupo grupo-${categoria.id}`}>
+            <div key={categoria.id} id={categoria.id} className={`grupo grupo-${categoria.id}`}>
+              <p className="rotulo">{rotulos[categoria.id]}</p>
               <h2>{categoria.nome}</h2>
               <p className="resumo">{categoria.resumo}</p>
               <ul>
                 {lista.map((produto) => (
-                  <li key={produto.id} id={produto.id} className="produto">
+                  <li key={produto.id} id={produto.id} className="produto surge">
                     <div className="figura">
                       <Figura produto={produto} tamanho="(max-width: 760px) 50vw, 280px" />
                     </div>

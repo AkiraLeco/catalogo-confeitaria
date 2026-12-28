@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/bagel-fat-one/400.css";
 import "@fontsource-variable/onest";
 import "./globals.css";
+import "./estilo.css";
+import "./noite.css";
 import { loja } from "@/dados/loja";
 
 export const metadata: Metadata = {
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export const viewport: Viewport = { themeColor: "#c9264f" };
+export const viewport: Viewport = { themeColor: "#0f0b0d" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

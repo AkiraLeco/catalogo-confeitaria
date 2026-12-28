@@ -1,0 +1,58 @@
+/* A Forminha no estilo da casa: fundo quase preto e rosa de festa. Este arquivo vem por último e manda nas cores. */
+:root {
+  color-scheme: dark;
+  --e-fundo: #0f0b0d; --e-fundo2: #181215; --e-letra: #fbf1f3; --e-apagado: #bcabb1; --e-linha: #35282d;
+  --e-destaque: #ff7fa3; --e-no-destaque: #22060f; --e-titulo: var(--titulo); --e-peso: 400;
+  --goiaba: var(--e-destaque); --goiaba-escura: #ff9db8; --jabuticaba: var(--e-letra); --papel: var(--e-fundo2); --creme: var(--e-fundo);
+  --cinza: var(--e-apagado); --linha: var(--e-linha); --limao: var(--e-destaque); --milho: var(--e-destaque);
+}
+html { scroll-padding-top: 5rem; }
+.aviso { background: #201519; }
+.abertura { background: var(--e-fundo2); color: var(--e-letra); padding-block: 3.5rem; }
+.abertura-texto h2, .como h2 { font: 400 clamp(2rem, 7.5vw, 3.25rem)/1.05 var(--titulo); text-wrap: balance; }
+.grupo h2 { color: var(--e-letra); margin-top: .75rem; }
+.grupo-kits h2 { color: var(--e-letra); }
+
+/* A caixa continua clara: é uma caixa de verdade em cima da mesa escura. */
+.caixa ul { border-color: #fff4ef; background: #f2c9a8; }
+.caixa .conta { background: #fff4ef; color: #2a1420; }
+
+.capa-bolo { position: absolute; z-index: -1; right: max(3vw, calc((100% - 92rem) / 2)); bottom: 11%; width: min(46vw, 46rem); height: auto; filter: drop-shadow(0 40px 40px rgb(0 0 0 / .6)); }
+.capa .capa-foto { object-position: 50% 100%; }
+
+.botao { border-radius: 6px; }
+.botao-principal, .grupo .botao-adicionar { color: var(--e-no-destaque); }
+.botao-principal:hover { background: #ff9db8; }
+.botao-adicionar, .grupo-docinhos .botao-adicionar { border: 2px solid var(--e-destaque); background: transparent; color: var(--e-destaque); }
+.grupo .botao-adicionar { color: var(--e-destaque); }
+.botao-adicionar:hover, .grupo .botao-adicionar:hover { background: var(--e-destaque); color: var(--e-no-destaque); }
+.quantidade { border-radius: 6px; color: var(--e-no-destaque); }
+.categorias button { border-radius: 6px; }
+.categorias button[aria-pressed="true"] { background: var(--e-destaque); color: var(--e-no-destaque); }
+input, textarea { border-color: #75616a; background: var(--e-fundo2); border-radius: 6px; }
+
+.catalogo, .grupo-bolos, .grupo-kits { background: var(--e-fundo); color: var(--e-letra); }
+.grupo-docinhos { background: var(--e-fundo2); }
+.grupo-docinhos .produto { border-color: var(--e-linha); }
+.grupo-docinhos .contem, .grupo-kits .contem { color: var(--e-apagado); }
+.grupo-bolos .produto { padding: 0 0 1rem; }
+.grupo-bolos .figura { border-radius: 8px; background: radial-gradient(70% 60% at 50% 60%, #3a2229, var(--e-fundo2)); }
+.grupo-kits .figura img { border: 0; border-radius: 8px; }
+
+.como { padding: 4rem var(--borda); background: var(--e-fundo2); }
+.como h2 { margin-top: .75rem; }
+.como ol { display: grid; gap: 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.como li { padding: 1.5rem; border: 1px solid var(--e-linha); border-radius: 8px; background: var(--e-fundo); }
+.como h3 { font: 400 1.4rem/1.2 var(--titulo); color: var(--e-destaque); }
+.como li p { margin-top: .5rem; }
+
+.pedido { background: var(--e-fundo2); }
+.pedido-topo { background: var(--e-fundo); border-bottom: 1px solid var(--e-linha); }
+.pedido-topo h2 { color: var(--e-letra); }
+.balao { background: #123524; }
+.rodape { border-top: 1px solid var(--e-linha); }
+.rodape .cima-marca { font-size: 2rem; }
+
+@media (max-width: 959px) { .capa-bolo { right: 50%; bottom: auto; top: 3rem; width: min(84vw, 27rem); transform: translateX(50%); } }
+@media (max-width: 959px) and (max-height: 500px) { .capa-bolo { right: 1rem; top: 2rem; width: 40vw; transform: none; } }
+@media (min-width: 760px) { .abertura { padding-block: 5rem; } .como { padding-block: 5.5rem; } .como ol { grid-template-columns: repeat(3, 1fr); } }
