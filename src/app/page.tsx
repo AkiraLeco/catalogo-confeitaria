@@ -1,4 +1,3 @@
-import { getImageProps } from "next/image";
 import Image from "next/image";
 import { Caixa } from "@/componentes/Caixa";
 import { Catalogo } from "@/componentes/Catalogo";
@@ -11,19 +10,6 @@ const passos = [
   ["Mande o pedido", "A mensagem sai escrita, com sabores, quantidades, dia e total. É só enviar no WhatsApp."],
   ["Receba", `Retire na loja ou combine a entrega. Peça com ${loja.diasDeAntecedencia} dias de antecedência.`],
 ];
-
-function FotoDaCapa() {
-  if (!loja.fotoDeFundo) return null;
-  const comum = { alt: "", sizes: "100vw", quality: 75 };
-  const { props: largo } = getImageProps({ ...comum, src: loja.fotoDeFundo.computador, width: 1600, height: 814 });
-  const { props: alto } = getImageProps({ ...comum, src: loja.fotoDeFundo.celular, width: 1024, height: 1536 });
-  return (
-    <picture>
-      <source media="(min-width: 960px)" srcSet={largo.srcSet} sizes="100vw" />
-      <img {...alto} className="capa-foto" alt="" loading="eager" fetchPriority="high" />
-    </picture>
-  );
-}
 
 export default function Pagina() {
   const menor = (c: string) =>
@@ -38,8 +24,7 @@ export default function Pagina() {
       />
 
       <header className="capa" id="inicio">
-        <FotoDaCapa />
-        <Image className="capa-bolo" src="/fotos/bolo-ninho-morango.webp" alt="" width={640} height={480} sizes="(max-width: 959px) 80vw, 46vw" loading="eager" />
+        <Image className="capa-foto" src="/fotos/capa-bolo.webp" alt="" width={1024} height={1536} sizes="(max-width: 959px) 100vw, 55vw" loading="eager" />
         <div className="capa-texto">
           <h1 className="capa-titulo">
             {loja.chamada[0]} <span>{loja.chamada[1]}</span>
