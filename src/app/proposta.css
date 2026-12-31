@@ -1,0 +1,25 @@
+/* Proposta dos 10 pontos: cor de goiaba na capa, título e foto maiores, um botão, sem cartões iguais. */
+.cima, .capa {
+  --e-fundo: #b3164a; --e-letra: #fff8ee; --e-apagado: #ffe0e6; --e-linha: #d0486f;
+  --e-destaque: #ffd35c; --e-no-destaque: #3a0a1c;
+}
+.capa .capa-foto, .capa::before { display: none; }
+.capa .capa-titulo { font-size: clamp(2.75rem, 7vw, 7rem); line-height: .98; }
+.capa .capa-frase { color: var(--e-letra); }
+.capa-preco { margin: 1.25rem 0 0; font-size: 1.125rem; }
+.capa-preco strong { color: var(--e-destaque); white-space: nowrap; }
+.capa-bolo { width: min(46vw, 52rem); right: 1vw; }
+.como ol { gap: 0; }
+.como li { padding: 1.5rem 0; border: 0; border-top: 1px solid var(--e-linha); border-radius: 0; background: none; }
+@media (min-width: 760px) { .como ol { grid-template-columns: 1fr; max-width: 40rem; } }
+@media (max-width: 959px) {
+  .capa { --corte: calc(min(92vw, 30rem) * .75 + 2rem) !important; }
+  .capa .capa-titulo { font-size: clamp(2.6rem, 12vw, 4.5rem); }
+  .capa-bolo { top: 1rem; right: 50%; width: min(92vw, 30rem); }
+}
+@media (max-width: 959px) and (max-height: 500px) { .capa { padding-top: 2rem; } .capa .capa-titulo { font-size: 2.5rem; } .capa-bolo { right: 1rem; top: 2rem; width: 40vw; } }
+@media (min-width: 1800px) { .capa .capa-texto { max-width: 52rem; } .capa .capa-titulo { font-size: 6rem; } .capa-bolo { width: 42vw; } }
+/* O resto do site usa o mesmo amarelo da capa no lugar do rosa. */
+:root { --e-destaque: #ffd35c; --e-no-destaque: #3a0a1c; --goiaba-escura: #ffe08a; }
+.botao-principal:hover { background: #ffe08a; }
+.pedido-topo { background: #b3164a; }

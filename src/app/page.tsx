@@ -26,7 +26,8 @@ function FotoDaCapa() {
 }
 
 export default function Pagina() {
-  const conta = (c: string) => produtos.filter((p) => p.categoria === c).length;
+  const menor = (c: string) =>
+    Math.min(...produtos.filter((p) => p.categoria === c).map((p) => p.preco)).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   return (
     <>
       {loja.avisoDemonstracao && <p className="aviso">{loja.avisoDemonstracao}</p>}
@@ -40,20 +41,14 @@ export default function Pagina() {
         <FotoDaCapa />
         <Image className="capa-bolo" src="/fotos/bolo-ninho-morango.webp" alt="" width={640} height={480} sizes="(max-width: 959px) 80vw, 46vw" loading="eager" />
         <div className="capa-texto">
-          <p className="rotulo">Confeitaria por encomenda</p>
           <h1 className="capa-titulo">
             {loja.chamada[0]} <span>{loja.chamada[1]}</span>
           </h1>
           <p className="capa-frase">{loja.apresentacao}</p>
+          <p className="capa-preco">Docinho a partir de <strong>{menor("docinhos")}</strong> · Bolo a partir de <strong>{menor("bolos")}</strong></p>
           <div className="capa-botoes">
             <a href="#caixa">Montar minha caixa</a>
-            <a href="#catalogo">Ver bolos e kits</a>
           </div>
-          <ul className="capa-fatos">
-            <li><strong>{conta("docinhos")} sabores</strong><span>de docinho</span></li>
-            <li><strong>{conta("bolos")} bolos</strong><span>de 10 a 12 pessoas</span></li>
-            <li><strong>{loja.diasDeAntecedencia} dias</strong><span>para encomendar</span></li>
-          </ul>
         </div>
       </header>
 
